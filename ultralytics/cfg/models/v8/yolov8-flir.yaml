@@ -1,0 +1,89 @@
+# Ultralytics YOLO 🚀, AGPL-3.0 license
+# Parameters
+nc: 3
+scales:
+  n: [0.33, 0.25, 1024]
+  s: [0.33, 0.50, 1024]
+  m: [0.67, 0.75, 768]
+  l: [1.00, 1.00, 512]
+  x: [1.00, 1.25, 512]
+ch: 6
+
+# 双流 Backbone
+backbone:
+  # [from, repeats, module, args]
+  - [-1, 1, Silence, []]           # 0: 输入分割
+  - [0, 1, SilenceRGB, []]         # 1: RGB 流
+  - [0, 1, SilenceIR, []]          # 2: IR 流
+
+  # RGB 流 backbone
+  - [1, 1, Conv, [64, 3, 2]]       # 3: P1/2
+  - [-1, 1, Conv, [128, 3, 2]]     # 4: P2/4
+  - [-1, 3, C2f, [128, True]]      # 5: P2 特征
+
+  # IR 流 backbone
+  - [2, 1, Conv, [64, 3, 2]]       # 6: P1/2
+  - [-1, 1, Conv, [128, 3, 2]]     # 7: P2/4
+  - [-1, 3, C2f, [128, True]]      # 8: P2 特征
+
+  # RGB P3
+  - [5, 1, Conv, [256, 3, 2]]      # 9: P3/8
+  - [-1, 6, C2f, [256, True]]      # 10: P3 RGB
+
+  # IR P3
+  - [8, 1, Conv, [256, 3, 2]]      # 11: P3/8
+  - [-1, 6, C2f, [256, True]]      # 12: P3 IR
+
+  # RGB P4
+  - [10, 1, Conv, [512, 3, 2]]     # 13: P4/16
+  - [-1, 6, C2f, [512, True]]      # 14: P4 RGB
+
+  # IR P4
+  - [12, 1, Conv, [512, 3, 2]]     # 15: P4/16
+  - [-1, 6, C2f, [512, True]]      # 16: P4 IR
+
+  # RGB P5
+  - [14, 1, Conv, [1024, 3, 2]]    # 17: P5/32
+  - [-1, 3, C2f, [1024, True]]     # 18: P5 RGB
+
+  # IR P5
+  - [16, 1, Conv, [1024, 3, 2]]    # 19: P5/32
+  - [-1, 3, C2f, [1024, True]]     # 20: P5 IR
+
+  # ========== 项目A: 环境感知融合  ==========
+  - [[10,12], 1, LightweightEnvironmentGuidedFusion, []]  # 21: P3 融合
+  - [[14,16], 1, LightweightEnvironmentGuidedFusion, []]  # 22: P4 融合
+  - [[18,20], 1, LightweightEnvironmentGuidedFusion, []]  # 23: P5 融合
+
+  # ========== 项目B: 原型增强  ==========
+  - [21, 1, LightweightFewShotModule, []]                 # 24: P3 原型增强
+
+  # ========== 项目C: 条件自适应  ==========
+  - [23, 1, LightweightMAML, []]                           # 25: P5 条件自适应
+
+  - [25, 1, SPPF, [1024, 5]]                               # 26: SPPF
+
+# YOLOv8 FPN Head
+head:
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]            # 27: 上采样
+  - [[-1, 22], 1, Concat, [1]]                             # 28: cat P4
+  - [-1, 3, C2f, [512]]                                    # 29: P4 head
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]            # 30: 上采样
+  - [[-1, 24], 1, Concat, [1]]                             # 31: cat P3 (原型增强后)
+  - [-1, 3, C2f, [256]]                                    # 32: P3 head
+
+  - [-1, 1, Conv, [256, 3, 2]]                             # 33: 下采样
+  - [[-1, 29], 1, Concat, [1]]                             # 34: cat P4 head
+  - [-1, 3, C2f, [512]]                                    # 35: P4 out
+
+  - [-1, 1, Conv, [512, 3, 2]]                             # 36: 下采样
+  - [[-1, 26], 1, Concat, [1]]                             # 37: cat P5
+  - [-1, 3, C2f, [1024]]                                   # 38: P5 out
+
+  # ========== 项目C: 多尺度特征增强  ==========
+  - [32, 1, LightweightTemporalModule, []]                 # 39: P3 多尺度增强
+  - [35, 1, LightweightTemporalModule, []]                 # 40: P4 多尺度增强
+  - [38, 1, LightweightTemporalModule, []]                 # 41: P5 多尺度增强
+
+  - [[39,40,41], 1, Detect, [nc]]                          # 42: 检测头

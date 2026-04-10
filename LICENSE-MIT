@@ -1,0 +1,100 @@
+MIT License
+
+Copyright (c) 2025 Yiming Yue / Army Engineering University of PLA
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the original works identified in this file (the "MIT Components"), to deal
+in the MIT Components without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the MIT Components, and to permit persons to whom the MIT
+Components are furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the MIT Components.
+
+THE MIT COMPONENTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE MIT COMPONENTS OR THE USE OR OTHER DEALINGS IN
+THE MIT COMPONENTS.
+
+-------------------------------------------------------------------------------
+Scope and Identification of MIT Components
+-------------------------------------------------------------------------------
+
+The following files, or the clearly identifiable original portions authored by
+Yiming Yue / Army Engineering University of PLA within these files, are made
+available under the MIT License terms stated above:
+
+  - train_FLIR.py
+  - train_M3FD.py
+  - ultralytics/cfg/datasets/flir.yaml
+  - ultralytics/cfg/datasets/M3FD.yaml
+  - ultralytics/cfg/models/v8/yolov8-flir.yaml
+  - ultralytics/cfg/models/v8/yolov8-m3fd.yaml
+  - ultralytics/nn/modules/fewshot.py
+  - ultralytics/nn/modules/maml.py
+  - ultralytics/nn/modules/temporal.py
+  - ultralytics/nn/modules/attention.py
+  - ultralytics/nn/modules/multitask_heads.py
+  - ultralytics/nn/modules/task_router.py
+  - the original custom additions authored by Yiming Yue / Army Engineering
+    University of PLA within ultralytics/nn/modules/block.py, including the
+    custom modules identified in the repository history or source annotations,
+    such as LightweightEnvironmentGuidedFusion, ConfidenceAwareFusion,
+    SilenceRGB, SilenceIR, and Conadd, but excluding pre-existing third-party
+    code not authored by the above copyright holder.
+
+These MIT Components represent the author's original research and engineering
+contributions, including, where applicable, custom dual-modal fusion modules,
+few-shot enhancement modules, conditional adaptation modules, temporal
+enhancement modules, attention modules, multi-task heads, task routing logic,
+training entry points, and dataset/model configuration files.
+
+-------------------------------------------------------------------------------
+Important Licensing Notice for the Repository as a Whole
+-------------------------------------------------------------------------------
+
+This repository is not, as a whole, licensed under the MIT License.
+
+This repository contains code derived from or combined with the Ultralytics
+YOLO codebase and other materials that are licensed under the GNU Affero
+General Public License, Version 3 (AGPL-3.0), as stated in the repository root
+license file [LICENSE](LICENSE).
+
+Accordingly:
+
+1. The repository as a whole, and any combined or derivative work that includes
+   AGPL-3.0-covered code together with the MIT Components, is subject to the
+   AGPL-3.0 and its applicable copyleft obligations.
+
+2. This MIT License notice grants permission only for the MIT Components to the
+   extent that the copyright in those original components is owned or controlled
+   by Yiming Yue / Army Engineering University of PLA.
+
+3. This file does not relicense, override, replace, or limit any rights or
+   obligations arising under the AGPL-3.0 for any code in this repository that
+   is derived from, based on, linked with, copied from, modified from, or
+   otherwise constitutes a covered work of the AGPL-3.0-licensed Ultralytics
+   codebase.
+
+4. If you use, distribute, deploy, modify, or provide network access to this
+   repository as a whole, or to any work that includes AGPL-3.0-covered code,
+   you must comply with the AGPL-3.0, including all source-availability and
+   notice requirements applicable to that combined work.
+
+5. The MIT Components may be reused under the MIT License only when they are
+   separately extracted and used independently in a manner that does not create
+   a derivative or combined work subject to AGPL-3.0 obligations from this
+   repository's AGPL-3.0-covered code.
+
+-------------------------------------------------------------------------------
+No Legal Advice
+-------------------------------------------------------------------------------
+
+This licensing notice is provided for documentation and clarification purposes
+only and does not constitute legal advice. Users are responsible for
+independently evaluating their compliance obligations under all applicable
+licenses and laws.

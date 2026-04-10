@@ -1,0 +1,17 @@
+# M3FD Dataset for RGB-IR dual-modal detection
+# Download: https://github.com/JinyuanLiu-CV/TarDAL
+# Place the dataset under datasets/M3FD/ relative to the project root
+
+train_rgb: ../../../datasets/M3FD/train/rgb/images
+train_ir: ../../../datasets/M3FD/train/ir/images
+val_rgb: ../../../datasets/M3FD/val/rgb/images
+val_ir: ../../../datasets/M3FD/val/ir/images
+
+# Classes
+names:
+  0: People
+  1: Car
+  2: Bus
+  3: Motorcycle
+  4: Lamp
+  5: Truck

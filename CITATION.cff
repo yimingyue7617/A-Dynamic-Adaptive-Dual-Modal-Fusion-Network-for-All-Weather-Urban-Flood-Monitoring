@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "LDAF Net: A Dynamic Adaptive Dual-Modal Fusion Network for All-Weather Urban Flood Monitoring"
+type: software
+authors:
+  - family-names: Yue
+    given-names: Yiming
+date-released: 2026-04-10
+license: AGPL-3.0
+url: "https://github.com/yimingyue7617/LDAF-Net"
+preferred-citation:
+  type: article
+  title: "LDAF Net: A Dynamic Adaptive Dual-Modal Fusion Network for All-Weather Urban Flood Monitoring"
+  authors:
+    - family-names: Yue
+      given-names: Yiming
+  year: 2026

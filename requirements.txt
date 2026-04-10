@@ -1,0 +1,23 @@
+# Core deep learning framework
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Ultralytics YOLOv8 runtime dependencies
+numpy>=1.23.0
+opencv-python>=4.6.0
+pillow>=9.0.0
+pyyaml>=6.0
+requests>=2.23.0
+scipy>=1.4.1
+tqdm>=4.64.0
+psutil
+matplotlib>=3.3.0
+seaborn>=0.11.0
+pandas>=1.1.4
+
+# Logging and experiment visualization
+tensorboard>=2.13.0
+
+# Optional export/runtime compatibility
+onnx>=1.12.0
+onnxruntime>=1.15.0
